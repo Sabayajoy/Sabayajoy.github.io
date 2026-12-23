@@ -61,5 +61,5 @@ I test only practice labs and systems I have permission to test.
 
 ## Contact
 
-- Email: joylanoi.sabaya@unb.ca
+- Email: sabayjoy334@gmail.com
 - LinkedIn: [linkedin.com/in/joysabaya](https://www.linkedin.com/in/joysabaya)
