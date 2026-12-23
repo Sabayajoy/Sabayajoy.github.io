@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joy Lanoi Sabaya | Security portfolio</title>
+<meta name="description" content="Security portfolio of Joy Lanoi Sabaya, a software engineering student working toward red teaming: solved labs, projects, certificates and goals.">
+<meta property="og:title" content="Joy Lanoi Sabaya | Security portfolio">
+<meta property="og:description" content="Software engineering student working toward red teaming: solved labs, projects, certificates and goals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1318;
+    --bg3: #111820;
+    --accent: #00ff9d;
+    --accent2: #00cfff;
+    --text: #c8d8e8;
+    --text-muted: #8ba7b6;
+    --border: color-mix(in srgb,var(--accent) 15%,transparent);
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  ::selection { background: color-mix(in srgb,var(--accent) 25%,transparent); }
+
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,12,16,0.9);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--text-muted); }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb,var(--accent) 4%,transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb,var(--accent) 4%,transparent) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content { position: relative; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--text-muted); }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #080c10;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb,var(--accent) 6%,transparent);
+  }
+
+  .hero-terminal {
+    position: absolute;
+    right: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    font-size: 0.78rem;
+    display: none;
+  }
+
+  @media (min-width: 1100px) { .hero-terminal { display: block; } }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+
+  .term-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .term-body { padding: 1.2rem; line-height: 2; }
+  .t-green { color: var(--accent); }
+  .t-cyan { color: var(--accent2); }
+  .t-muted { color: var(--text-muted); }
+  .t-white { color: #fff; }
+
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 15px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    margin: 0 2.5rem;
+  }
+
+  .stat {
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--sans);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    padding: 1.8rem;
+    transition: background 0.2s;
+  }
+
+  .skill-card:hover { background: var(--bg3); }
+
+  .skill-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .project {
+    background: var(--bg2);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .project:hover { background: var(--bg3); }
+
+  .project-num {
+    font-family: var(--sans);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--border);
+    width: 48px;
+    text-align: center;
+  }
+
+  .project-title {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .badge-red { background: rgba(255,80,60,0.12); color: #ff5a4a; border: 1px solid rgba(255,80,60,0.3); }
+  .badge-cyan { background: rgba(0,207,255,0.08); color: var(--accent2); border: 1px solid rgba(0,207,255,0.2); }
+  .badge-green { background: color-mix(in srgb,var(--accent) 8%,transparent); color: var(--accent); border: 1px solid var(--border); }
+
+  .project-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .project-link:hover { color: var(--accent); }
+
+  /* CERTS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .cert:hover { border-color: var(--accent); }
+
+  .cert::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .cert-name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-org {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .cert-year {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* CTF */
+  .ctf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .ctf-item {
+    background: var(--bg2);
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+  }
+
+  .ctf-rank {
+    font-family: var(--sans);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .ctf-comp { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.25rem; }
+  .ctf-year { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* CONTACT */
+  .contact-block {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .contact-block h2 {
+    font-family: var(--sans);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+  }
+
+  .contact-block p { font-size: 0.88rem; color: var(--text-muted); max-width: 480px; line-height: 1.8; }
+
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contact-links a {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .contact-links a:hover { color: var(--accent); }
+
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 700px) {
+    
+    .project { grid-template-columns: 1fr; gap: 0.75rem; }
+    .project-num { display: none; }
+    
+    section { padding: 4rem 1.2rem; }
+    .stats-bar { margin: 0 1.2rem; }
+    .hero { padding: 5rem 1.2rem 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+/* ADDED FOR THIS SITE */
+:root{color-scheme:dark}
+[data-color=pink]{--accent:#ff7ab8;--accent2:#8fb4ff}
+[data-color=blue]{--accent:#5cc8ff;--accent2:#ff9ec7}
+[hidden]{display:none!important}
+*{min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+a:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+h1{font-size:clamp(3rem,7.4vw,6.2rem)}
+.who{font-family:var(--sans);font-weight:700;font-size:1.35rem;color:#fff;margin-bottom:1rem}
+.hero-desc,.skill-desc,.project-desc{font-size:.92rem}.hero-desc{color:var(--text)}
+.tag,.meta-badge,.cert-year,.cert-org,.ctf-year,.ctf-comp,.stat-label,.section-label,.hero-badge{font-size:.82rem}
+.meta-badge,.cert-org{letter-spacing:.04em}
+.sub{font-family:var(--sans);font-size:1.35rem;font-weight:700;color:#fff;margin:3rem 0 .4rem}
+.sub+p{color:var(--text-muted);font-size:.92rem;line-height:1.7;margin-bottom:1.2rem}
+.sub.first{margin-top:-1rem}
+.projects-list{border:1px solid var(--border)}
+a.project,a.cert{color:inherit;text-decoration:none}
+a.project .project-link,a.cert .project-link{color:var(--accent);font-size:.95rem}
+a.project:hover .project-title{color:var(--accent)}
+.project-num{color:var(--text-muted)}
+.badge-goal{color:var(--text-muted);border:1px dashed var(--text-muted)}
+.cert.goal{border-style:dashed}.goal::before{display:none}
+.goal .cert-name,.goal .ctf-rank{color:var(--text)}
+.skill-card .meta-badge{display:inline-block;margin-bottom:.9rem}
+.cert .meta-badge{display:inline-block;margin-bottom:.8rem}.cert .project-link{display:block;margin-top:.8rem}
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.certs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.certs-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ctf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bars{display:grid;gap:1.3rem}
+.bars div{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.bars b{white-space:nowrap;color:var(--accent);font-weight:400}
+.bars i{display:block;height:8px;margin-top:.5rem;background:var(--bg3);border:1px solid var(--border)}
+.bars i::before{content:'';display:block;height:100%;width:var(--w);background:var(--accent)}
+.contact-links a{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text);overflow-wrap:anywhere;padding:.5rem 0}
+#view{padding-top:6.5rem}#view h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;margin:1.2rem 0 1rem}#view h1:focus{outline:0}
+#view .back{color:var(--accent);display:inline-block;padding:.6rem 0}
+#view .lab{color:var(--text-muted);line-height:1.7;margin-bottom:2.5rem}
+#view h2{font-family:var(--sans);font-size:1.25rem;color:#fff;margin-bottom:.6rem}
+#view p,#view li{line-height:1.8;font-size:.98rem}#view ol{padding-left:1.4rem}
+.flow{list-style:none;padding:0!important;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2.4rem;margin-bottom:3rem}
+.flow li{position:relative;border:1px solid var(--border);background:var(--bg2);padding:1rem;display:flex;align-items:center;line-height:1.5!important}
+.flow li:not(:last-child)::after{content:'→';position:absolute;right:-1.75rem;color:var(--accent)}
+.flow li:last-child{border-color:#ff5a4a;color:#ff8b7e}
+.wbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem 3.5rem}.wide{grid-column:1/-1}
+pre{background:var(--bg2);border:1px solid var(--border);padding:1.2rem;margin-top:.8rem;overflow-x:auto;font:.9rem/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+@media(min-width:1100px){.hero-content{max-width:calc(100% - 430px)}}
+@media(max-width:900px){.skills-grid,.certs-grid,.certs-grid.g5,.ctf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){nav{position:static;flex-wrap:wrap;gap:.6rem;padding:1rem 1.2rem}nav ul{flex-wrap:wrap;gap:.2rem 1.2rem}nav a{display:block;padding:.5rem 0;letter-spacing:.04em}
+.hero{min-height:0;padding:3.5rem 1.2rem!important}.project{padding:1.5rem 1.2rem}.stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-block{padding:2rem 1.2rem}#view{padding-top:2rem}
+.wbody{grid-template-columns:minmax(0,1fr)}.flow{grid-auto-flow:row}.flow li:not(:last-child)::after{content:'↓';right:auto;left:50%;bottom:-2rem}}
+@media(max-width:900px){.ctf-item:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:520px){.skills-grid,.certs-grid,.certs-grid.g5{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo" id="logo"></div>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#ctf">CTF</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="home">
+<section class="hero" style="max-width:unset">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="badge-dot"></div>Open to part-time and entry-level work</div>
+    <p class="who">Joy Lanoi Sabaya</p>
+    <h1><span class="dim">Future</span><br><span class="accent">Red Team</span><br>Operator<span class="dim">.</span></h1>
+    <p class="hero-desc">I’m a software engineering student at the University of New Brunswick, learning web security by breaking practice apps and working out how to fix them. This site shows what I’ve done so far and what I’m working toward.</p>
+    <div class="hero-actions"><a href="#projects" class="btn btn-primary">View projects</a><a href="#contact" class="btn btn-outline">Get in touch</a></div>
+  </div>
+  <div class="hero-terminal">
+    <div class="term-bar"><div class="term-dot" style="background:#ff5f57"></div><div class="term-dot" style="background:#febc2e"></div><div class="term-dot" style="background:#28c840"></div></div>
+    <div class="term-body">
+      <div><span class="t-green">$</span> <span class="t-white">whoami</span></div>
+      <div class="t-cyan">Joy, software engineering student</div><br>
+      <div><span class="t-green">$</span> <span class="t-white">cat status.txt</span></div>
+      <div class="t-muted" id="tstat"></div><br>
+      <div><span class="t-green">$</span> <span class="t-white">cat goals.txt</span></div>
+      <div class="t-muted" id="tgoal"></div><br>
+      <div><span class="t-green">$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar" id="stats"></div>
+
+<section id="skills">
+  <div class="section-label">&gt; cat /skills</div>
+  <h2 class="section-title">Skills now and next</h2>
+  <div class="skills-grid" id="skillgrid"></div>
+</section>
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-label">&gt; ls ./projects</div>
+  <h2 class="section-title">Projects</h2>
+  <h3 class="sub first">Practice labs</h3><p>Training apps built with bugs on purpose. Choose a solved lab to read the write-up.</p>
+  <div class="projects-list" id="labs"></div>
+  <h3 class="sub">Bug hunting</h3><p>Real companies’ apps, tested with their permission and within their rules.</p>
+  <div class="projects-list" id="hunts"></div>
+  <h3 class="sub">Software</h3><p>Things I’ve built.</p>
+  <div class="projects-list" id="soft"></div>
+  <h3 class="sub">Planned projects</h3><p>Not started yet. These are what I want to build next.</p>
+  <div class="projects-list" id="plans"></div>
+</section>
+<div class="divider"></div>
+
+<section id="certs">
+  <div class="section-label">&gt; cat certifications.json</div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-grid" id="have"></div>
+  <h3 class="sub">Certifications I’m aiming for</h3><p>I don’t hold these yet.</p>
+  <div class="certs-grid g5" id="want"></div>
+</section>
+<div class="divider"></div>
+
+<section id="ctf">
+  <div class="section-label">&gt; cat ctf_goals.txt</div>
+  <h2 class="section-title">Competitions I want to enter</h2>
+  <div class="ctf-grid" id="ctfs"></div>
+</section>
+<div class="divider"></div>
+
+<section id="goals">
+  <div class="section-label">&gt; tail -f progress.log</div>
+  <h2 class="section-title">Progress toward my goals</h2>
+  <div class="bars" id="bars"></div>
+</section>
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="contact-block">
+    <div class="section-label">&gt; ./contact.sh</div>
+    <h2>Let’s talk</h2>
+    <p>I’m looking for part-time and entry-level IT and security work in Fredericton, New Brunswick.</p>
+    <div class="contact-links" id="links"></div>
+  </div>
+</section>
+</div>
+<section id="view" hidden></section>
+<footer><span>Joy Lanoi Sabaya</span><span>I test only practice labs and systems I have permission to test.</span></footer>
+
+<script>
+// ================= EDIT THIS PART =================
+// Anything with done: false shows on the site as a GOAL.
+// Change it to done: true only once you have really achieved it.
+
+// 1. COLOUR ('green', 'pink' or 'blue') and the NICKNAME in the top corner
+const COLOUR = 'green';
+const NICKNAME = '0xCipher';
+
+// 2. LINKS: leave '' to hide one. cv can be a file you upload, like 'resume.pdf'
+const LINKS = { email: 'joylanoi.sabaya@unb.ca', linkedin: 'https://www.linkedin.com/in/joysabaya', github: '', tryhackme: '', cv: '' };
+
+// 3. LABS: change false to true when you solve one. Its write-up then opens.
+const DONE = { accessControl: true, xss: false, authentication: false, sqlInjection: false };
+
+// 4. CERTIFICATES: paste a link, or the name of a file you upload, to make one clickable
+const CERTS = [
+  { name: 'Google IT Support', from: 'Google', when: 'Expected February 2027', inProgress: true, link: '' },
+  { name: 'Cloud Computing Fundamentals', from: 'Microsoft', when: '2024', link: '' },
+  { name: 'Python Programming', from: 'Sololearn', when: '2024', link: '' },
+  { name: 'Web Development', from: 'Sololearn', when: '2023', link: '' }
+];
+const CERT_GOALS = [
+  { name: 'eJPT', from: 'INE Security',           done: false, when: '', link: '' },
+  { name: 'CEH',  from: 'EC-Council',             done: false, when: '', link: '' },
+  { name: 'OSCP', from: 'OffSec',                 done: false, when: '', link: '' },
+  { name: 'CRTO', from: 'Zero-Point Security',    done: false, when: '', link: '' },
+  { name: 'OSWE', from: 'OffSec',                 done: false, when: '', link: '' }
+];
+
+// 5. PROJECTS
+// Real findings you are allowed to share: { title: '...', about: '...', tags: ['Web app'], link: 'https://...' },
+const HUNTS = [
+];
+const SOFTWARE = [
+  { title: 'Music streaming app', about: 'A backend that stores user accounts and listening history. I also debugged its API and database issues.', tags: ['Node.js', 'Python'], done: true, link: '' }
+];
+const PLANS = [
+  { title: 'Active Directory home lab', about: 'Set up a Windows domain at home, then practise attacking and defending it.', tags: ['Windows Server', 'Networking'], done: false, link: '' },
+  { title: 'Ransomware analysis and detection', about: 'Study a known sample in an isolated lab and write YARA rules that detect it.', tags: ['Malware analysis', 'YARA'], done: false, link: '' },
+  { title: 'My first CVE', about: 'Find a new vulnerability in open-source software and report it responsibly.', tags: ['Vulnerability research'], done: false, link: '' }
+];
+
+// 6. COMPETITIONS: when done, set result to what you really placed and add the year
+const CTFS = [
+  { name: 'NorthSec CTF',       target: '#1',     done: false, result: '', year: '' },
+  { name: 'DEF CON CTF Quals',  target: '#3',     done: false, result: '', year: '' },
+  { name: 'HackTheBox Pro Labs',target: '#7',     done: false, result: '', year: '' },
+  { name: 'CyberSci Nationals', target: '#2',     done: false, result: '', year: '' },
+  { name: 'TryHackMe',          target: 'Top 1%', done: false, result: '', year: '' }
+];
+
+// 7. GOAL COUNTERS: raise "now" as you go
+const COUNTERS = [
+  { name: 'Hack The Box and TryHackMe machines', now: 0, goal: 47 },
+  { name: 'Valid bug bounty reports',            now: 0, goal: 12 },
+  { name: 'CVEs disclosed',                      now: 0, goal: 23 },
+  { name: 'Bounties earned',                     now: 0, goal: 48000, money: true }
+];
+
+// 8. WHAT I LEARNED: shown at the end of each write-up. Use your own words.
+const LEARNED = {
+  idor:       'Every value in a request can be changed by the user. Being signed in proves who you are, but the server still has to check what you’re allowed to see.',
+  randomIds:  'Hiding an ID isn’t access control. When an ID looks unguessable, the next question is where else the site shows it.',
+  xss:        '',
+  usernames:  '',
+  sql:        ''
+};
+
+// ============== END OF THE EDITING PART ==============
+{
+const SKILLS=[
+ ['&#x2731;','Web security','Learning now','Finding broken access control, studying cross-site scripting, and getting started with Burp Suite.',['IDOR','XSS','Burp Suite']],
+ ['&#x25C6;','Programming','Can do','Building and debugging backends, scripts and coursework projects.',['Python','Java','MATLAB','Node.js']],
+ ['&#x2388;','IT support and networking','Can do','Setting up and troubleshooting Windows, Microsoft 365 and network connections.',['Windows 10/11','DNS','DHCP']],
+ ['&#x26AF;','Network penetration','Goal','Assessing networks and moving between systems in a lab.',['Nmap','BloodHound']],
+ ['&#x2656;','Active Directory','Goal','Understanding how Windows domains are attacked and defended.',['Impacket','Kerberos']],
+ ['&#x2605;','Vulnerability research','Goal','Analysing binaries, fuzzing and responsible disclosure.',['Ghidra','AFL++','GDB']]
+];
+const owner="app.get('/my-account', requireLogin, (req, res) => {\n  if (req.query.id !== req.session.userId)\n    return res.status(403).send('Forbidden');\n  res.render('account', getUser(req.session.userId));\n});";
+const W=[
+ {k:'accessControl',id:'idor',tag:'Access control',title:'Changing one word in the address opened someone else’s account',lab:'User ID controlled by request parameter',
+  flow:['Signed in as wiener','Address changed to id=carlos','Server never checks the owner','Carlos’s API key leaks'],
+  wrong:'The account page chose whose data to show from the id in the URL. It never compared that ID with the signed-in user.',
+  steps:['Sign in with the lab’s test account, wiener.','Notice that the address ends in ?id=wiener.','Change it to ?id=carlos and load the page.','Carlos’s account page and API key appear.'],
+  why:'Any signed-in user could read any other user’s private data just by knowing a username.',
+  fixText:'Take the user from the session, compare it with the account requested, and refuse if they differ.',fix:owner},
+ {k:'accessControl',id:'randomIds',tag:'Access control',title:'Hiding the ID behind a random code didn’t fix it',lab:'User ID controlled by request parameter, with unpredictable user IDs',
+  flow:['Blog post by carlos','Author link shows his ID','ID used in the account address','Carlos’s API key leaks'],
+  wrong:'User IDs were long random codes, so they couldn’t be guessed. The ownership check was still missing, and the site gave the codes away elsewhere.',
+  steps:['Sign in and see a random ID in the address.','Find a blog post written by carlos.','Take his ID from the author link.','Use it in the account address, and his page loads.'],
+  why:'Random IDs slow an attacker down, but they don’t decide who is allowed in. One leaked ID is enough.',
+  fixText:'The same ownership check is needed. Random IDs are only an extra layer.',fix:owner},
+ {k:'xss',id:'xss',tag:'Cross-site scripting',title:'A search box ran code instead of showing text',lab:'Reflected XSS into HTML context with nothing encoded',
+  flow:['Script typed in the search box','Server copies it into the page','The browser runs it'],
+  wrong:'The site copied the search term into the page without encoding it, so the browser treated it as part of the site’s own code.',
+  steps:['Open the lab and find the search box.','Search for <script>alert(1)<\/script>.','An alert box appears.','In Burp, the response contains the script unchanged.'],
+  why:'A crafted link could run code as whoever opens it, with that person’s session and permissions.',
+  fixText:'Encode user input before putting it in the page.',fix:'<!-- EJS: <%= %> encodes the value -->\n<p>Search results: <%= term %></p>'},
+ {k:'authentication',id:'usernames',tag:'Authentication',title:'The login page revealed which usernames were real',lab:'Username enumeration via different responses',
+  flow:['List of usernames','One gives a different error','Password list for that name','Signed in'],
+  wrong:'A wrong username and a wrong password gave different error messages.',
+  steps:['Capture a login request in Burp and send it to Intruder.','Run the lab’s username list. One response is different.','Keep that username and run the password list.','The response with status 302 has the right password.'],
+  why:'An attacker only has to guess passwords for accounts known to exist.',
+  fixText:'Give one message for both failures, and limit login attempts.',fix:"return res.status(401)\n  .send('Wrong username or password');"},
+ {k:'sqlInjection',id:'sql',tag:'SQL injection',title:'A product filter exposed hidden products',lab:'SQL injection vulnerability in WHERE clause allowing retrieval of hidden data',
+  flow:['Category read from the address','Joined into the query as text','Extra SQL changes the query','Hidden products appear'],
+  wrong:'The category in the address was pasted straight into a database query.',
+  steps:['Choose a category and note /filter?category= in the address.','Change the value to \' OR 1=1--','The quote ends the text, OR 1=1 is always true, and -- comments out the rest.','Unreleased products appear.'],
+  why:'The same flaw can expose any data the query can reach, including other tables.',
+  fixText:'Pass input as a parameter, so it is only ever treated as data.',fix:"db.query(\n  'SELECT * FROM products WHERE category = ? AND released = 1',\n  [category]\n);"}
+];
+
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const badge=(t,c)=>`<span class="meta-badge badge-${c}">${esc(t)}</span>`;
+const row=(n,x,state,more)=>{const el=x.link?'a':'div';return `<${el} class="project"${x.link?` href="${esc(x.link)}"`:''}><div class="project-num">${n}</div><div><div class="project-title">${esc(x.title)}</div>${x.about?`<p class="project-desc">${esc(x.about)}</p>`:''}<div class="project-meta">${state}${(x.tags||[]).map(t=>badge(t,'cyan')).join('')}</div></div>${x.link?`<span class="project-link">→ ${more}</span>`:'<span></span>'}</${el}>`};
+const cert=(c,goal)=>{const el=c.link&&!goal?'a':'div';return `<${el} class="cert${goal?' goal':''}"${el==='a'?` href="${esc(c.link)}"`:''}>${goal?badge('Goal','goal'):c.inProgress?badge('In progress','cyan'):badge('Earned','green')}<div class="cert-name">${esc(c.name)}</div><div class="cert-org">${esc(c.from)}</div>${c.when&&!goal?`<div class="cert-year">${esc(c.when)}</div>`:''}${el==='a'?'<span class="project-link">→ View certificate</span>':''}</${el}>`};
+document.documentElement.dataset.color=COLOUR;
+$('logo').textContent=NICKNAME;
+const solved=W.filter(w=>DONE[w.k]).length,earned=[...CERTS.filter(c=>!c.inProgress),...CERT_GOALS.filter(c=>c.done)],prog=CERTS.filter(c=>c.inProgress),next=CERT_GOALS.filter(c=>!c.done);
+$('stats').innerHTML=[[solved,'Labs solved'],[earned.length,'Certificates earned'],[prog.length,'Certificates in progress'],[HUNTS.length+SOFTWARE.length+PLANS.filter(p=>p.done).length,HUNTS.length+SOFTWARE.length+PLANS.filter(p=>p.done).length===1?'Project built':'Projects built']].map(s=>`<div class="stat"><span class="stat-num">${s[0]}</span><span class="stat-label">${s[1]}</span></div>`).join('');
+$('tstat').innerHTML=[`${solved} security labs solved`,...prog.map(c=>`${esc(c.name)} in progress`)].join('<br>');
+$('tgoal').innerHTML=[...next.slice(0,3).map(c=>esc(c.name)),...PLANS.filter(p=>!p.done).slice(-1).map(p=>esc(p.title))].join('<br>');
+$('skillgrid').innerHTML=SKILLS.map(s=>`<div class="skill-card"><span class="skill-icon" aria-hidden="true">${s[0]}</span>${badge(s[2],s[2]==='Goal'?'goal':s[2]==='Can do'?'green':'cyan')}<div class="skill-name">${s[1]}</div><p class="skill-desc">${s[3]}</p><div class="skill-tags">${s[4].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+$('labs').innerHTML=W.map((w,i)=>DONE[w.k]?row(i+1,{title:w.title,tags:[w.tag],link:'#'+w.id},badge('Solved','green'),'Write-up'):row(i+1,{title:w.lab,tags:[w.tag]},badge('Not solved yet','goal'))).join('');
+$('hunts').innerHTML=HUNTS.map((h,i)=>row(i+1,h,badge('Reported','green'),'Read more')).join('')||row('–',{title:'First bug bounty',about:'I’m building skills in the practice labs before testing real programs.'},badge('Goal','goal'));
+$('soft').innerHTML=[...SOFTWARE,...PLANS.filter(p=>p.done)].map((h,i)=>row(i+1,h,badge('Built','green'),'View')).join('');
+const plans=PLANS.filter(p=>!p.done);$('plans').innerHTML=plans.map((h,i)=>row(i+1,{...h,link:''},badge('Goal','goal'))).join('');
+$('have').innerHTML=[...CERT_GOALS.filter(c=>c.done),...CERTS].map(c=>cert(c)).join('');
+$('want').innerHTML=next.map(c=>cert(c,true)).join('');
+$('ctfs').innerHTML=CTFS.map(c=>`<div class="ctf-item${c.done?'':' goal'}"><div class="ctf-year">${c.done?esc(c.year):'Goal'}</div><div class="ctf-rank">${esc(c.done?c.result:c.target)}</div><div class="ctf-comp">${esc(c.name)}</div></div>`).join('');
+const fmt=(n,m)=>(m?'$':'')+n.toLocaleString('en-CA');
+$('bars').innerHTML=COUNTERS.map(c=>`<section style="padding:0;margin:0;max-width:none"><div><span>${esc(c.name)}</span><b>${fmt(c.now,c.money)} of ${fmt(c.goal,c.money)}</b></div><i style="--w:${Math.min(100,c.now/c.goal*100)}%"></i></section>`).join('');
+$('links').innerHTML=[[LINKS.email&&'mailto:'+LINKS.email,LINKS.email],[LINKS.linkedin,'LinkedIn'],[LINKS.github,'GitHub'],[LINKS.tryhackme,'TryHackMe'],[LINKS.cv,'Download CV']].filter(l=>l[0]).map(l=>`<a href="${esc(l[0])}">${esc(l[1])}</a>`).join('');
+let back=0,shown=false;
+const go=()=>{
+  const h=location.hash.slice(1),w=W.find(x=>x.id===h&&DONE[x.k]);
+  if(w){
+    if(!shown)back=scrollY;
+    $('view').innerHTML=`<a class="back" href="#projects">← Back to projects</a><h1 tabindex="-1">${w.title}</h1><p class="lab">${w.tag}. PortSwigger Web Security Academy lab: ${w.lab}. Solved.</p><ol class="flow">${w.flow.map(f=>`<li>${f}</li>`).join('')}</ol><div class="wbody"><div><h2>What was wrong</h2><p>${w.wrong}</p></div><div><h2>Why it matters</h2><p>${w.why}</p></div><div><h2>Steps to reproduce</h2><ol>${w.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>${LEARNED[w.id]?`<div><h2>What I learned</h2><p>${esc(LEARNED[w.id])}</p></div>`:''}<div class="wide"><h2>The fix</h2><p>${w.fixText}</p><pre tabindex="0"><code>${esc(w.fix)}</code></pre></div></div>`;
+    $('home').hidden=true;$('view').hidden=false;shown=true;scrollTo({top:0,behavior:'instant'});$('view').querySelector('h1').focus({preventScroll:true});
+  }else if(shown){
+    $('view').hidden=true;$('home').hidden=false;shown=false;
+    if(h==='projects'||!h)scrollTo({top:back,behavior:'instant'});else $(h)?.scrollIntoView();
+  }
+};
+go();addEventListener('hashchange',go);
+}
+</script>
+</body>
+</html>
