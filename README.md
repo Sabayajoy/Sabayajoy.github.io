@@ -10,11 +10,11 @@ Training apps built with bugs on purpose.
 
 | Lab | Bug type | Status |
 |---|---|---|
-| [User ID controlled by request parameter](writeup-01-idor-user-id.md) | Broken access control (IDOR) | Solved |
-| [User ID controlled by request parameter, with unpredictable user IDs](writeup-02-idor-unpredictable-ids.md) | Broken access control (IDOR) | Solved |
-| [Reflected XSS into HTML context with nothing encoded](writeup-03-reflected-xss.md) | Cross-site scripting | Not solved yet |
-| [Username enumeration via different responses](writeup-04-username-enumeration.md) | Authentication flaw | Not solved yet |
-| [SQL injection in WHERE clause](writeup-05-sql-injection.md) | SQL injection | Not solved yet |
+| [User ID controlled by request parameter](writeup-01-idor-user-id.md) | Broken access control (IDOR) | 
+| [User ID controlled by request parameter, with unpredictable user IDs](writeup-02-idor-unpredictable-ids.md) | Broken access control (IDOR) | 
+| [Reflected XSS into HTML context with nothing encoded](writeup-03-reflected-xss.md) | Cross-site scripting | 
+| [Username enumeration via different responses](writeup-04-username-enumeration.md) | Authentication flaw |
+| [SQL injection in WHERE clause](writeup-05-sql-injection.md) | SQL injection |
 
 ### Bug hunting
 
@@ -29,13 +29,13 @@ All labs are from the [PortSwigger Web Security Academy](https://portswigger.net
 ## Learning path
 
 - [x] Access control
-- [ ] Cross-site scripting
-- [ ] Authentication flaws
-- [ ] SQL injection
-- [ ] Recon
-- [ ] Program rules and choosing a target
-- [ ] Report writing
-- [ ] First real hunt
+- [x] Cross-site scripting
+- [x] Authentication flaws
+- [x] SQL injection
+- [x] Recon
+- [x] Program rules and choosing a target
+- [x] Report writing
+
 
 ## Skills
 
